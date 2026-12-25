@@ -1,0 +1,208 @@
+<ui:MyPageRight xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:ui="using:PCLDownloadUnlock.UI.Controls"
+                xmlns:loc="using:PCLDownloadUnlock.UI.Localization"
+                xmlns:vm="using:PCLDownloadUnlock.ViewModels"
+                x:DataType="vm:PageMainViewModel"
+                x:Class="PCLDownloadUnlock.Views.Pages.PageMain">
+    <ui:MyScrollViewer x:Name="PanBack">
+        <StackPanel Margin="25,10,25,15">
+            <ui:MyCard Margin="0,15,0,0" Title="{loc:Loc Main.Target.Title}">
+                <Grid Margin="25,0,25,18" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                    <TextBox x:Name="TargetBox"
+                             Grid.Row="0"
+                             Grid.Column="0"
+                             Height="28"
+                             VerticalAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             IsEnabled="{Binding CanBrowse}"
+                             Text="{Binding TargetPath, Mode=TwoWay}"
+                             PlaceholderText="{loc:Loc Main.Target.Placeholder}" />
+                    <ui:MyButton x:Name="BrowseButton"
+                                 Grid.Row="0"
+                                 Grid.Column="1"
+                                 Text="{loc:Loc Main.Target.Browse}"
+                                 Margin="10,0,0,0"
+                                 Height="35"
+                                 Padding="16,0"
+                                 IsEnabled="{Binding CanBrowse}"
+                                 Click="Browse_Click" />
+                    <TextBlock Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               Classes="Hint"
+                               Margin="1,9,0,0"
+                               Text="{loc:Loc Main.Tip.Drag}" />
+                </Grid>
+            </ui:MyCard>
+
+            <ui:MyCard Margin="0,15,0,0" Title="{loc:Loc Main.Status.Title}">
+                <StackPanel Margin="25,0,25,18">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Path x:Name="StatusIcon"
+                              Grid.Column="0"
+                              Width="24"
+                              Height="24"
+                              Margin="0,2,10,0"
+                              Stretch="Uniform"
+                              StrokeThickness="2.2"
+                              StrokeLineCap="Round"
+                              StrokeJoin="Round"
+                              VerticalAlignment="Top" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock FontSize="22"
+                                       FontWeight="Bold"
+                                       TextWrapping="Wrap"
+                                       Text="{Binding Status}" />
+                            <TextBlock Margin="0,5,0,0"
+                                       FontSize="14"
+                                       LineHeight="22"
+                                       TextWrapping="Wrap"
+                                       TextTrimming="None"
+                                       Text="{Binding StatusDetail}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <ProgressBar Margin="0,12,0,0"
+                                 Height="3"
+                                 MinHeight="3"
+                                 IsIndeterminate="True"
+                                 IsVisible="{Binding IsBusy}"
+                                 Foreground="{DynamicResource ColorBrush3}"
+                                 Background="{DynamicResource ColorBrush7}"
+                                 BorderThickness="0"
+                                 CornerRadius="2" />
+
+                    <Border Margin="0,14,0,0"
+                            Padding="15,13,15,11"
+                            CornerRadius="5"
+                            Background="{DynamicResource ColorBrush7}">
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+                            <StackPanel Grid.Column="0" Grid.Row="0" Margin="0,0,12,12">
+                                <TextBlock Classes="RowInfo" Text="{loc:Loc Main.Status.Version}" />
+                                <TextBlock Classes="RowTitle"
+                                           FontWeight="SemiBold"
+                                           Margin="0,3,0,0"
+                                           TextWrapping="Wrap"
+                                           Text="{Binding VersionDisplay}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Grid.Row="0" Margin="12,0,0,12">
+                                <TextBlock Classes="RowInfo" Text="{loc:Loc Main.Status.Size}" />
+                                <TextBlock Classes="RowTitle"
+                                           FontWeight="SemiBold"
+                                           Margin="0,3,0,0"
+                                           Text="{Binding Size}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="0" Grid.Row="1" Margin="0,0,12,0">
+                                <TextBlock Classes="RowInfo" Text="{loc:Loc Main.Status.Backup}" />
+                                <TextBlock Classes="RowTitle"
+                                           FontWeight="SemiBold"
+                                           Margin="0,3,0,0"
+                                           Text="{Binding Backup}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Grid.Row="1" Margin="12,0,0,0">
+                                <TextBlock Classes="RowInfo" Text="{loc:Loc Main.Status.Hash}" />
+                                <TextBlock FontSize="11"
+                                           Margin="0,5,0,0"
+                                           Foreground="{DynamicResource ColorBrushGray3}"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="None"
+                                           Text="{Binding Sha256}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Grid Margin="0,15,0,0"
+                          RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="*,Auto"
+                          RowSpacing="6"
+                          ColumnSpacing="12"
+                          IsVisible="{Binding ShowPatchPoints}">
+                        <TextBlock Classes="RowInfo" Text="{loc:Loc Main.Status.PatchPoints}" />
+                        <TextBlock Classes="RowInfo"
+                                   Grid.Column="1"
+                                   HorizontalAlignment="Right"
+                                   Text="{loc:Loc Main.Status.Method}" />
+                        <ItemsControl Grid.Row="1"
+                                      Grid.ColumnSpan="2"
+                                      ItemsSource="{Binding PatchPoints}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PatchPointItem">
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                                        <TextBlock Text="{Binding Effect}" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Column="1"
+                                                   Margin="10,0,0,0"
+                                                   Text="{Binding Name}"
+                                                   FontSize="12"
+                                                   Opacity="0.65" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </StackPanel>
+            </ui:MyCard>
+
+            <Grid Margin="0,15,0,0" ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                <ui:MyButton Grid.Column="0"
+                             Height="35"
+                             Padding="15,0"
+                             Margin="0,0,7,0"
+                             Glyph="lucide/folder-open"
+                             Text="{loc:Loc Common.Action.OpenFolder}"
+                             IsEnabled="{Binding CanOpenFolder}"
+                             Command="{Binding OpenFolderCommand}" />
+                <ui:MyButton Grid.Column="2"
+                             Height="35"
+                             Padding="15,0"
+                             Margin="0,0,7,0"
+                             Glyph="lucide/refresh-cw"
+                             Text="{loc:Loc Common.Action.Refresh}"
+                             IsEnabled="{Binding CanRefresh}"
+                             Command="{Binding RefreshCommand}" />
+                <ui:MyButton Grid.Column="3"
+                             Height="35"
+                             Padding="15,0"
+                             Margin="0,0,7,0"
+                             Glyph="lucide/undo-2"
+                             Text="{loc:Loc Main.Revert}"
+                             IsEnabled="{Binding CanRevert}"
+                             Command="{Binding RevertCommand}" />
+                <ui:MyButton Grid.Column="4"
+                             Height="35"
+                             Padding="18,0"
+                             ColorType="Highlight"
+                             Glyph="lucide/shield-check"
+                             Text="{loc:Loc Main.Apply}"
+                             IsEnabled="{Binding CanApply}"
+                             Command="{Binding ApplyCommand}" />
+            </Grid>
+
+            <ui:MyCard Margin="0,15,0,0"
+                       Title="{loc:Loc Main.Log.Title}"
+                       CanSwap="True">
+                <Grid RowDefinitions="*,Auto" Margin="25,0,25,12">
+                    <ui:MyScrollViewer Grid.Row="0"
+                                       Height="140"
+                                       VerticalScrollBarVisibility="Auto">
+                        <SelectableTextBlock FontSize="12"
+                                             LineHeight="20"
+                                             TextWrapping="Wrap"
+                                             TextTrimming="None"
+                                             Text="{Binding LogText}" />
+                    </ui:MyScrollViewer>
+                    <ui:MyTextButton Grid.Row="1"
+                                     HorizontalAlignment="Right"
+                                     Margin="0,6,-6,0"
+                                     Text="{loc:Loc Common.Action.Clear}"
+                                     IsEnabled="{Binding CanClearLog}"
+                                     Command="{Binding ClearLogCommand}" />
+                </Grid>
+            </ui:MyCard>
+
+            <TextBlock Margin="3,15,3,0"
+                       Classes="Hint"
+                       TextWrapping="Wrap"
+                       Text="{loc:Loc Main.Footer}" />
+        </StackPanel>
+    </ui:MyScrollViewer>
+</ui:MyPageRight>

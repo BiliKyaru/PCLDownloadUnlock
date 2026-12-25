@@ -1,0 +1,138 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                    xml:space="preserve">
+    <sys:String x:Key="Main.Title">PCL Download Unlock</sys:String>
+    <sys:String x:Key="Main.Tab.Unlock">Unlock</sys:String>
+    <sys:String x:Key="Main.Tab.Language">Language</sys:String>
+    <sys:String x:Key="Main.Tab.About">About</sys:String>
+    <sys:String x:Key="Main.Menu.Minimize">Minimize</sys:String>
+
+    <sys:String x:Key="Common.Action.Close">Close</sys:String>
+    <sys:String x:Key="Common.Action.Refresh">Recheck</sys:String>
+    <sys:String x:Key="Common.Action.OpenFolder">Open Folder</sys:String>
+    <sys:String x:Key="Common.Action.Open">Open</sys:String>
+    <sys:String x:Key="Common.Action.Cancel">Cancel</sys:String>
+    <sys:String x:Key="Common.Action.Clear">Clear</sys:String>
+    <sys:String x:Key="Common.Action.Confirm">OK</sys:String>
+    <sys:String x:Key="Common.Action.GotIt">Got it</sys:String>
+
+    <sys:String x:Key="Main.Target.Title">Target File</sys:String>
+    <sys:String x:Key="Main.Target.Placeholder">Select the PCL CE executable (PCL2_CE_x64.exe)</sys:String>
+    <sys:String x:Key="Main.Target.Browse">Browse</sys:String>
+    <sys:String x:Key="Main.Tip.Drag">Tip: Drop PCL2_CE_x64.exe directly onto this window to select it quickly</sys:String>
+
+    <sys:String x:Key="Main.Status.Title">Patch Status</sys:String>
+    <sys:String x:Key="Main.Status.Version">PCL Version</sys:String>
+    <sys:String x:Key="Main.Status.Size">File Size</sys:String>
+    <sys:String x:Key="Main.Status.Backup">Original Backup</sys:String>
+    <sys:String x:Key="Main.Status.Hash">SHA-256</sys:String>
+    <sys:String x:Key="Main.Status.PatchPoints">Patch Points</sys:String>
+    <sys:String x:Key="Main.Status.Method">Method</sys:String>
+    <sys:String x:Key="Main.Status.Allow">Allow download and install actions</sys:String>
+    <sys:String x:Key="Main.Status.Unrestricted">Regional check always returns unrestricted</sys:String>
+    <sys:String x:Key="Main.Status.Patched">Unlocked</sys:String>
+    <sys:String x:Key="Main.Status.PatchedDetail">Download and install restrictions are lifted. You can launch PCL CE now.</sys:String>
+    <sys:String x:Key="Main.Status.PatchedRunning">Unlocked · PCL CE is running</sys:String>
+    <sys:String x:Key="Main.Status.NotPatched">Not Patched</sys:String>
+    <sys:String x:Key="Main.Status.NotPatchedDetail">Click "Apply Patch" below to lift regional download and install restrictions.</sys:String>
+    <sys:String x:Key="Main.Status.Running">PCL CE is running. Close it completely (including the tray icon) first.</sys:String>
+    <sys:String x:Key="Main.Status.Incompatible">Not Applicable</sys:String>
+    <sys:String x:Key="Main.Status.IncompatibleDetail">Regional restriction logic was not found. It may be another version or already modified.</sys:String>
+    <sys:String x:Key="Main.Status.NotBundle">Invalid File</sys:String>
+    <sys:String x:Key="Main.Status.NotBundleDetail">The selected file is not a valid .NET single-file bundle.</sys:String>
+    <sys:String x:Key="Main.Status.Unknown">Unknown</sys:String>
+    <sys:String x:Key="Main.Status.Empty">Waiting for File</sys:String>
+    <sys:String x:Key="Main.Status.EmptyDetail">Select or drop PCL2_CE_x64.exe to start checking.</sys:String>
+    <sys:String x:Key="Main.Status.BackupExists">Available</sys:String>
+    <sys:String x:Key="Main.Status.BackupNone">None</sys:String>
+    <sys:String x:Key="Main.Status.Applied">Applied</sys:String>
+    <sys:String x:Key="Main.Status.Pending">Pending</sys:String>
+
+    <sys:String x:Key="Main.Apply">Apply Patch</sys:String>
+    <sys:String x:Key="Main.Revert">Restore Backup</sys:String>
+
+    <sys:String x:Key="Main.ApplyConfirm.Title">Apply patch?</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.Message">The following file will be patched:</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.Backup">· A backup (*.pclfix.bak) will be created in the same folder and can be restored anytime.</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.Policy">· Only the IL instructions of two methods are rewritten in place; file size is unchanged.</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.ClosePcl">· Make sure PCL CE is completely closed (including the tray icon) first.</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.Continue">Do you want to continue?</sys:String>
+
+    <sys:String x:Key="Main.RevertConfirm.Title">Restore backup?</sys:String>
+    <sys:String x:Key="Main.RevertConfirm.Message">The original file will be restored from:</sys:String>
+    <sys:String x:Key="Main.RevertConfirm.Warning">Regional download and install restrictions will return. Continue?</sys:String>
+
+    <sys:String x:Key="Main.Apply.Done">Patch Applied!</sys:String>
+    <sys:String x:Key="Main.Apply.DoneDetail">Launch PCL CE now; downloading and installing should work normally.</sys:String>
+
+    <sys:String x:Key="Main.Log.Title">Activity Log</sys:String>
+    <sys:String x:Key="Main.Log.Ready">Ready. Select or drop the PCL CE executable to check its status.</sys:String>
+    <sys:String x:Key="Main.Log.Exists">Patch is already applied. No files were modified.</sys:String>
+    <sys:String x:Key="Main.Log.Applied">Done: download and install restrictions have been lifted.</sys:String>
+    <sys:String x:Key="Main.Log.Restored">Original backup file has been restored.</sys:String>
+    <sys:String x:Key="Main.Log.Bundle">Single-file bundle: {0}</sys:String>
+    <sys:String x:Key="Main.Log.PatchPoint">Patch point {0}  RVA=0x{1}  [{2}]</sys:String>
+    <sys:String x:Key="Main.Log.ScanFailed">Check failed: {0}</sys:String>
+    <sys:String x:Key="Main.Log.ApplyFailed">Apply failed: {0}</sys:String>
+    <sys:String x:Key="Main.Log.RevertFailed">Restore failed: {0}</sys:String>
+    <sys:String x:Key="Main.Log.ChooseTarget">Select the PCL CE executable (PCL2_CE_x64.exe) first.</sys:String>
+    <sys:String x:Key="Main.Log.FileMissing">File not found: {0}</sys:String>
+    <sys:String x:Key="Main.Log.DropExe">Please drop an .exe executable file.</sys:String>
+    <sys:String x:Key="Main.Footer">For study and research only. Use at your own risk; not for commercial use.</sys:String>
+
+    <sys:String x:Key="Main.Dialog.Failure">Check Failed</sys:String>
+    <sys:String x:Key="Main.Dialog.ApplyFailed">Patch Failed</sys:String>
+    <sys:String x:Key="Main.Dialog.RevertFailed">Restore Failed</sys:String>
+
+    <sys:String x:Key="Main.Select.Title">Select PCL CE Executable</sys:String>
+    <sys:String x:Key="Main.Select.Exe">Executable files (*.exe)</sys:String>
+
+    <sys:String x:Key="Main.Exit.Title">Exit PCL Download Unlock?</sys:String>
+    <sys:String x:Key="Main.Exit.Message">A file is currently being checked or modified. Exiting now may interrupt it.</sys:String>
+
+    <sys:String x:Key="Setup.Language.CardTitle">Language</sys:String>
+    <sys:String x:Key="Setup.Language.UiLanguage">Display Language</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.TitlePrefix">Make</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.Product">PCL Download Unlock</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.TitleSuffix">speak your language.</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.DescriptionLine1">Every page updates immediately when you switch languages, without restarting or interrupting ongoing tasks.</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.DescriptionLine2">Your language preference is saved locally and restored next time you open the tool.</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.DescriptionLine3">All language resources are bundled inside the app for offline use.</sys:String>
+
+    <sys:String x:Key="Setup.Theme.Title">Theme &amp; Colors</sys:String>
+    <sys:String x:Key="Setup.Theme.Appearance.Title">Color Mode</sys:String>
+    <sys:String x:Key="Setup.Theme.FollowSystem">Follow System</sys:String>
+    <sys:String x:Key="Setup.Theme.Light">Light</sys:String>
+    <sys:String x:Key="Setup.Theme.Dark">Dark</sys:String>
+    <sys:String x:Key="Setup.Theme.Theme">Theme</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.CatBlue">Cat Blue</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.SkyBlue">Sky Blue</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.CrashBlue">Crash Blue</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.Hmcl">HMCL</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.Custom">Custom</sys:String>
+    <sys:String x:Key="Setup.Theme.Custom.Title">Custom Colors</sys:String>
+    <sys:String x:Key="Setup.Theme.Custom.InvalidColor">Invalid color format</sys:String>
+    <sys:String x:Key="Setup.Theme.Palette">Color Palette</sys:String>
+
+    <sys:String x:Key="Setup.About.Title">About</sys:String>
+    <sys:String x:Key="Setup.About.Tool.Name">PCL Download Unlock</sys:String>
+    <sys:String x:Key="Setup.About.Tool.Info">Lift PCL CE download and install restrictions in mainland China</sys:String>
+    <sys:String x:Key="Setup.About.Tool.License">MITNC-1.1 License · Independent tool</sys:String>
+    <sys:String x:Key="Setup.About.Tool.Avalonia">Avalonia 12</sys:String>
+    <sys:String x:Key="Setup.About.Tool.Target">.NET 10 · Windows x64</sys:String>
+    <sys:String x:Key="Setup.About.Methods.Title">How It Works</sys:String>
+    <sys:String x:Key="Setup.About.Methods.Check">Check(string, bool)</sys:String>
+    <sys:String x:Key="Setup.About.Methods.CheckInfo">Returns false and shows a notice when restricted; patched to always return true.</sys:String>
+    <sys:String x:Key="Setup.About.Methods.Restricted">get_IsRestricted()</sys:String>
+    <sys:String x:Key="Setup.About.Methods.RestrictedInfo">Returns true when restricted; patched to always return false.</sys:String>
+    <sys:String x:Key="Setup.About.Methods.IL">Only the IL of these two methods is rewritten in place with codeSize set to 2. File size, metadata, and bundle structure remain unchanged. Reapply after updating PCL CE.</sys:String>
+    <sys:String x:Key="Setup.About.Links.Title">Project &amp; References</sys:String>
+    <sys:String x:Key="Setup.About.Links.Repository">GitHub Repository</sys:String>
+    <sys:String x:Key="Setup.About.Links.RepositoryInfo">PCLDownloadUnlock source code, updates, and releases</sys:String>
+    <sys:String x:Key="Setup.About.Links.Policy">PCL-CE PR #3673</sys:String>
+    <sys:String x:Key="Setup.About.Links.PolicyInfo">Context for how the regional restriction was introduced</sys:String>
+    <sys:String x:Key="Setup.About.Links.CE">PCL CE Project</sys:String>
+    <sys:String x:Key="Setup.About.Links.CEInfo">Plain Craft Launcher Community Edition repository</sys:String>
+    <sys:String x:Key="Setup.About.Footer">For study and research only. Use at your own risk; not for commercial use.</sys:String>
+</ResourceDictionary>

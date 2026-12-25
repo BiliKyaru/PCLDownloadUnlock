@@ -1,0 +1,36 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontFamily" Value="{DynamicResource LaunchFontFamily}" />
+        <Setter Property="Foreground" Value="{DynamicResource ColorBrush1}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="SelectableTextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontFamily" Value="{DynamicResource LaunchFontFamily}" />
+        <Setter Property="Foreground" Value="{DynamicResource ColorBrush1}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource ColorBrushTextBoxSelection}" />
+        <Setter Property="SelectionForegroundBrush" Value="{DynamicResource ColorBrush1}" />
+    </Style>
+    <Style Selector="TextBlock.RowTitle">
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="TextBlock.RowInfo">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource ColorBrushGray3}" />
+    </Style>
+    <Style Selector="TextBlock.Hint">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource ColorBrushGray3}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="TextTrimming" Value="None" />
+    </Style>
+    <Style Selector="Border.FocusRing">
+        <Setter Property="IsVisible" Value="False" />
+        <Setter Property="Margin" Value="-2" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ColorBrush2}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+</Styles>

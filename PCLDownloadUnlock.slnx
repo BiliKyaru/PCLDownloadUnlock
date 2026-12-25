@@ -1,0 +1,9 @@
+<Solution>
+    <Configurations>
+        <BuildType Name="Debug" />
+        <BuildType Name="Release" />
+        <Platform Name="AnyCPU" />
+        <Platform Name="x64" />
+    </Configurations>
+    <Project Path="PCLDownloadUnlock\PCLDownloadUnlock.csproj" Type="C#" />
+</Solution>

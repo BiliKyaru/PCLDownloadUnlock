@@ -1,0 +1,196 @@
+<ui:MyPageRight xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:ui="using:PCLDownloadUnlock.UI.Controls"
+                xmlns:inputs="using:PCLDownloadUnlock.UI.Controls.Inputs"
+                xmlns:loc="using:PCLDownloadUnlock.UI.Localization"
+                xmlns:vm="using:PCLDownloadUnlock.ViewModels"
+                xmlns:primitives="using:Avalonia.Controls.Primitives"
+                x:DataType="vm:PageAboutViewModel"
+                x:Class="PCLDownloadUnlock.Views.Pages.PageAbout">
+    <ui:MyScrollViewer x:Name="PanBack">
+        <StackPanel Margin="25,10" Grid.IsSharedSizeScope="True">
+            <ui:MyCard Margin="0,15,0,0" Title="{loc:Loc Setup.About.Title}">
+                <StackPanel Margin="21,0,21,16">
+                    <Grid ColumnDefinitions="40,*,150" MinHeight="48" Margin="0,0,0,6">
+                        <Border Grid.Column="0"
+                                Width="34"
+                                Height="34"
+                                Margin="3"
+                                CornerRadius="17"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource ColorBrush3}">
+                            <Path Width="17"
+                                  Height="17"
+                                  Stroke="White"
+                                  StrokeThickness="1.9"
+                                  Stretch="Uniform"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round"
+                                  Data="M12,3 V15 M7,10 L12,15 L17,10 M4,17 V20 H20 V17" />
+                        </Border>
+                        <ui:MyListItem Grid.Column="1"
+                                       Margin="2,0,15,0"
+                                       Title="{loc:Loc Setup.About.Tool.Name}"
+                                       Info="{loc:Loc Setup.About.Tool.Info}" />
+                        <ui:MyButton Grid.Column="2"
+                                     Height="35"
+                                     Text="{loc:Loc Common.Action.Open}"
+                                     Command="{Binding OpenRepoCommand}" />
+                    </Grid>
+                    <ui:MyListItem Icon="lucide/info"
+                                   Title="{Binding VersionText}"
+                                   Info="{loc:Loc Setup.About.Tool.License}" />
+                    <ui:MyListItem Icon="lucide/monitor"
+                                   Title="{loc:Loc Setup.About.Tool.Avalonia}"
+                                   Info="{loc:Loc Setup.About.Tool.Target}" />
+                </StackPanel>
+            </ui:MyCard>
+
+            <ui:MyCard Margin="0,15,0,0" Title="{loc:Loc Setup.Theme.Title}">
+                <StackPanel Margin="25,0,25,18">
+                    <Grid ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="ThemeLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Theme.Appearance.Title}" />
+                        <inputs:SegmentedControl x:Name="ModeControl"
+                                                 Grid.Column="1"
+                                                 HorizontalAlignment="Left"
+                                                 VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0" ColumnSpacing="25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="ThemeLabel" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   Text="{loc:Loc Setup.Theme.Theme}" />
+                        <ComboBox Grid.Column="1"
+                                  Height="28"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Center"
+                                  ItemsSource="{Binding Themes}"
+                                  SelectedItem="{Binding SelectedTheme, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ThemeChoice">
+                                    <TextBlock Text="{Binding Label}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </Grid>
+
+                    <Border Margin="0,12,0,0"
+                            Padding="12"
+                            CornerRadius="5"
+                            Background="{DynamicResource ColorBrush8}"
+                            IsVisible="{Binding IsCustom}">
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.3" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <StackPanel Spacing="10">
+                            <TextBlock FontSize="12"
+                                       FontWeight="Bold"
+                                       Text="{loc:Loc Setup.Theme.Custom.Title}" />
+                            <inputs:ThemeColorPicker x:Name="ThemePicker"
+                                                     Color="{Binding PickerColor, Mode=TwoWay}"
+                                                     HueSpread="{Binding HueSpread, Mode=TwoWay}" />
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl Margin="0,12,0,0"
+                                  ItemsSource="{Binding Ladder}"
+                                  ToolTip.Tip="{loc:Loc Setup.Theme.Palette}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <primitives:UniformGrid Columns="8" Rows="1" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:CompileBindings="False">
+                                <Border Height="20"
+                                        Margin="0,0,2,0"
+                                        CornerRadius="2"
+                                        Background="{Binding}">
+                                    <Border.Transitions>
+                                        <Transitions>
+                                            <BrushTransition Property="Background" Duration="0:0:0.3" />
+                                        </Transitions>
+                                    </Border.Transitions>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ui:MyCard>
+
+            <ui:MyCard Margin="0,15,0,0"
+                       Title="{loc:Loc Setup.About.Methods.Title}"
+                       CanSwap="True">
+                <StackPanel Margin="25,0,25,16">
+                    <ui:MyListItem Icon="lucide/shield-check"
+                                   Title="{loc:Loc Setup.About.Methods.Check}"
+                                   Info="{loc:Loc Setup.About.Methods.CheckInfo}" />
+                    <ui:MyListItem Icon="lucide/shield-check"
+                                   Title="{loc:Loc Setup.About.Methods.Restricted}"
+                                   Info="{loc:Loc Setup.About.Methods.RestrictedInfo}" />
+                    <TextBlock Margin="8,9,8,2"
+                               Classes="Hint"
+                               LineHeight="20"
+                               Text="{loc:Loc Setup.About.Methods.IL}" />
+                </StackPanel>
+            </ui:MyCard>
+
+            <ui:MyCard Margin="0,15,0,0" Title="{loc:Loc Setup.About.Links.Title}">
+                <StackPanel Margin="21,0,21,16" Spacing="4">
+                    <Grid ColumnDefinitions="*,120">
+                        <ui:MyListItem Grid.Column="0"
+                                       Icon="lucide/arrow-up-right"
+                                       Title="{loc:Loc Setup.About.Links.Repository}"
+                                       Info="{loc:Loc Setup.About.Links.RepositoryInfo}" />
+                        <ui:MyButton Grid.Column="1"
+                                     Height="35"
+                                     Margin="12,0,0,0"
+                                     VerticalAlignment="Center"
+                                     Text="{loc:Loc Common.Action.Open}"
+                                     Command="{Binding OpenRepoCommand}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,120">
+                        <ui:MyListItem Grid.Column="0"
+                                       Icon="lucide/shield-check"
+                                       Title="{loc:Loc Setup.About.Links.Policy}"
+                                       Info="{loc:Loc Setup.About.Links.PolicyInfo}" />
+                        <ui:MyButton Grid.Column="1"
+                                     Height="35"
+                                     Margin="12,0,0,0"
+                                     VerticalAlignment="Center"
+                                     Text="{loc:Loc Common.Action.Open}"
+                                     Command="{Binding OpenPolicyCommand}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,120">
+                        <ui:MyListItem Grid.Column="0"
+                                       Icon="lucide/earth"
+                                       Title="{loc:Loc Setup.About.Links.CE}"
+                                       Info="{loc:Loc Setup.About.Links.CEInfo}" />
+                        <ui:MyButton Grid.Column="1"
+                                     Height="35"
+                                     Margin="12,0,0,0"
+                                     VerticalAlignment="Center"
+                                     Text="{loc:Loc Common.Action.Open}"
+                                     Command="{Binding OpenCeCommand}" />
+                    </Grid>
+                </StackPanel>
+            </ui:MyCard>
+
+            <TextBlock Margin="3,15,3,15"
+                       Classes="Hint"
+                       Text="{loc:Loc Setup.About.Footer}" />
+        </StackPanel>
+    </ui:MyScrollViewer>
+</ui:MyPageRight>

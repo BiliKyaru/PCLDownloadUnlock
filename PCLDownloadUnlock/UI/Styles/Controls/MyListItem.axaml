@@ -1,0 +1,46 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:PCLDownloadUnlock.UI.Controls">
+    <Style Selector="ui|MyListItem">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{DynamicResource ColorBrushSemiTransparent}"
+                        CornerRadius="6"
+                        Margin="0,1,0,1"
+                        Padding="10,6,10,6"
+                        MinHeight="42">
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                        <Path x:Name="Icon"
+                              Grid.RowSpan="2"
+                              Width="18"
+                              Height="18"
+                              Margin="0,0,10,0"
+                              VerticalAlignment="Center"
+                              Stretch="Uniform"
+                              Stroke="{DynamicResource ColorBrush3}"
+                              StrokeThickness="1.7"
+                              StrokeLineCap="Round"
+                              StrokeJoin="Round" />
+                        <TextBlock Grid.Column="1"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource ColorBrush1}"
+                                   Text="{TemplateBinding Title}" />
+                        <TextBlock Grid.Column="1"
+                                   Grid.Row="1"
+                                   Margin="0,2,0,0"
+                                   FontSize="12"
+                                   LineHeight="18"
+                                   Opacity="0.6"
+                                   TextWrapping="Wrap"
+                                   TextTrimming="None"
+                                   Foreground="{DynamicResource ColorBrush1}"
+                                   Text="{TemplateBinding Info}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+</Styles>

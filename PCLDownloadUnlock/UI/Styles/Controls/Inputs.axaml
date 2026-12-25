@@ -1,0 +1,44 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:inputs="using:PCLDownloadUnlock.UI.Controls.Inputs">
+    <Styles.Resources>
+        <ControlTheme x:Key="{x:Type inputs:SegmentedItem}" TargetType="inputs:SegmentedItem">
+            <Setter Property="Foreground" Value="{DynamicResource ColorBrush3}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="Transparent"
+                            CornerRadius="5"
+                            Height="{TemplateBinding Height}"
+                            Padding="11,0">
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Spacing="5">
+                            <Path Name="PART_Icon"
+                                  Width="14"
+                                  Height="14"
+                                  Stretch="Uniform"
+                                  IsVisible="False"
+                                  Stroke="{DynamicResource ColorBrush3}"
+                                  StrokeThickness="1.8"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round"
+                                  VerticalAlignment="Center" />
+                            <TextBlock Name="PART_Text"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontWeight="Medium"
+                                       Foreground="{DynamicResource ColorBrush3}"
+                                       Text="{TemplateBinding Text}"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </Styles.Resources>
+</Styles>

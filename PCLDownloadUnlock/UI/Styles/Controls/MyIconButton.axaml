@@ -1,0 +1,35 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:PCLDownloadUnlock.UI.Controls">
+    <Styles.Resources>
+        <ControlTheme x:Key="{x:Type ui:MyIconButton}" TargetType="ui:MyIconButton">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid Background="Transparent">
+                        <Border x:Name="PanBack"
+                                CornerRadius="1000"
+                                Background="Transparent"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Viewbox Width="18"
+                                     Height="18"
+                                     Stretch="Uniform"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center">
+                                <Canvas Width="24" Height="24">
+                                    <Path x:Name="Icon"
+                                          Stroke="#EAF2FE"
+                                          StrokeThickness="2"
+                                          StrokeLineCap="Round"
+                                          StrokeJoin="Round" />
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.45" />
+            </Style>
+        </ControlTheme>
+    </Styles.Resources>
+</Styles>

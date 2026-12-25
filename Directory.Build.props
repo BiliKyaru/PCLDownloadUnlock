@@ -1,0 +1,10 @@
+<Project>
+    <PropertyGroup>
+        <LangVersion>14.0</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <WarningLevel>4</WarningLevel>
+        <EnableNETAnalyzers>true</EnableNETAnalyzers>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    </PropertyGroup>
+</Project>

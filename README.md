@@ -1,74 +1,112 @@
-# PCL 下载解锁 · PCL Download Unlock
+<div align="center">
 
-解除 **PCL CE（Plain Craft Launcher 2 社区版）** 在中国大陆地区被限制的**下载 / 安装**功能。
+# PCL 下载解锁
 
-> 原理：只对 PCL 单文件包里的 `PCL.RestrictedFeaturePolicy` 两个方法做**等长二进制 IL 补丁**，
-> 让「区域限制判定」恒为「未受限」。不改元数据、不改文件大小、不注入代码。
+[最新版本下载](https://github.com/BiliKyaru/PCLDownloadUnlock/releases/latest) |
+[提交问题](https://github.com/BiliKyaru/PCLDownloadUnlock/issues) |
+[PCL CE 仓库](https://github.com/PCL-Community/PCL-CE)
 
-![界面截图](docs/gui.png)
+</div>
 
-**直接下载**：[Releases](https://github.com/ailixiyaX/PCLDownloadUnlock/releases/latest)（Windows x64 单文件，无需安装 .NET）
+PCL 下载解锁是一个独立的小工具，用于解除 **PCL Community Edition（PCL CE）** 在中国大陆地区的下载与安装限制！
 
-## 它做了什么
+本工具仅对单文件包中的 `PCL.RestrictedFeaturePolicy` 两个方法做**等长二进制 IL 补丁**，不修改元数据、不改变文件大小，也不注入额外代码。
 
-PCL-CE 的 [PR #3673](https://github.com/PCL-Community/PCL-CE/pull/3673) 在 2.15.1 里引入了区域限制：
-程序启动时读取 Windows 的「地理位置 / 区域 / 语言 / 时区」信号，判定为中国大陆时，
-把「安装 Minecraft、下载游戏文件、下载整合包、补全资源」等入口全部拦掉。
+## 💻 支持平台
 
-所有拦截点都收敛到同一个门禁类型（在单文件包内的 `Plain Craft Launcher 2.dll` 里）：
+| 版本 | 架构 | 支持情况 | 环境要求 |
+|---|---|---|---|
+| Windows 11 22H2 或以上 | x64 | ✅ 完整支持 | 无需安装 .NET（自包含单文件） |
+| Windows 10 21H2 / 22H2 | x64 | ✅ 完整支持 | 无需安装 .NET（自包含单文件） |
+| 其他 Windows 版本 | x86 / ARM64 | ❌ 不支持 | / |
+
+**注**：从源码构建需要安装 [.NET 10 SDK](https://get.dot.net/10)。
+
+## ⚙️ 补丁原理
+
+PCL CE 的 [PR #3673](https://github.com/PCL-Community/PCL-CE/pull/3673) 引入了区域限制逻辑。所有拦截点都集中在单文件包内 `Plain Craft Launcher 2.dll` 的 `PCL.RestrictedFeaturePolicy` 中：
 
 | 方法 | 原始行为 | 补丁后 |
-| --- | --- | --- |
-| `PCL.RestrictedFeaturePolicy.Check(string, bool)` | 受区域限制时返回 `false` 并弹提示 | `ldc.i4.1; ret` → 恒 `true`（允许） |
-| `PCL.RestrictedFeaturePolicy.get_IsRestricted()` | 受区域限制时返回 `true` | `ldc.i4.0; ret` → 恒 `false`（未受限） |
+|---|---|---|
+| `Check(string, bool)` | 受区域限制时返回 `false` 并弹出提示 | `ldc.i4.1; ret` → 恒为 `true`（允许操作） |
+| `get_IsRestricted()` | 受区域限制时返回 `true` | `ldc.i4.0; ret` → 恒为 `false`（未受限） |
 
-补丁同时把方法体的 `codeSize` 改成 2，避免 CoreCLR 因「ret 之后还有指令」抛 `InvalidProgramException`。
+补丁同时将方法体头的 `codeSize` 设为 `2`，避免 CoreCLR 抛 `InvalidProgramException`。
 
-## 使用方法
+## 🚀 使用方法
 
-1. 下载 `PCLDownloadUnlock.exe`（Windows x64，自包含单文件，无需装 .NET）。
-2. **完全退出 PCL**（包括托盘图标）。
-3. 运行本程序，确认「目标文件」指向 `PCL2_CE_x64.exe`（一般会自动检测，也支持拖放）。
-4. 点「应用补丁」，看到「已打补丁」即可启动 PCL。
+### 图形界面
 
-原文件会自动备份为同目录下的 `PCL2_CE_x64.exe.pclfix.bak`，
-随时可以在本程序里点「还原备份」回到原始状态。
+1. 下载并打开 `PCLDownloadUnlock.exe`。
+2. **完全退出 PCL CE**（包括系统托盘图标）。
+3. 确认「目标程序」指向 `PCL2_CE_x64.exe`（支持自动检测与直接拖入窗口）。
+4. 点击「应用补丁」，提示生效后即可重新启动 PCL CE 使用。
+
+原文件会自动备份为同目录下的 `*.pclfix.bak`，随时可在界面中点击「还原备份」恢复。
 
 ### 命令行
 
 ```bat
 PCLDownloadUnlock.exe --check  "D:\minecraft\PCL2_CE_x64.exe"   :: 检测状态
-PCLDownloadUnlock.exe          "D:\minecraft\PCL2_CE_x64.exe"   :: 打补丁
+PCLDownloadUnlock.exe          "D:\minecraft\PCL2_CE_x64.exe"   :: 应用补丁
 PCLDownloadUnlock.exe --revert "D:\minecraft\PCL2_CE_x64.exe"   :: 还原备份
 PCLDownloadUnlock.exe --help
 ```
 
-退出码：`0` 成功 · `1` 失败 · `2` 用法错误 · `3` 不是单文件包 · `4` 找不到补丁点 · `5` 写完校验失败 · `6` 文件被占用。
+退出码：`0` 成功 · `1` 失败 · `2` 用法错误 · `3` 不是单文件包 · `4` 找不到补丁点 · `5` 复核失败 · `6` 文件被占用。
 
-## 注意事项
+## 🎨 界面与主题
 
-- 只对**自带该区域限制逻辑的 PCL CE 构建**有效（目前是 2.15.1 及之后的社区版）。官方版 PCL2 / 其他启动器会提示「不适用」。
-- PCL **每次更新**都会覆盖 exe，更新后需要重新打一次补丁。
-- 补丁只改这两个方法的 IL，其余文件内容、签名、大小全部保持不变；但改过的 exe 与官方发布物的哈希不同，杀软可能提示。
-- 仅供学习研究，请自行承担风险，请勿用于商业用途。
+图形界面基于 Avalonia 12 构建：
 
-## 从源码构建
+- **标题栏与导航**：无边框圆角窗口，顶部居中三标签（解锁 / 语言 / 关于），配备平滑滑动白色选中胶囊与 CE 徽标。
+- **动效与弹窗**：支持按钮按压缩放、图标回弹、刷新旋转、卡片弹簧折叠展开、页面切入位移动效与窗口内模态对话框。
+- **多语言**：支持简体中文（`zh-CN`）与 English (US)（`en-US`）即时切换，无需重启，缺失键自动回退至基础语言。
+- **外观与配色**：支持「跟随系统 / 浅色 / 深色」三种模式，内置龙猫蓝、天空蓝、死机蓝、HMCL 与基于 OKLCH 的自定义主题（含标题栏渐变）。
 
-需要 .NET SDK 8.0+（Windows）：
+配置文件保存在 `%LOCALAPPDATA%\PCLDownloadUnlock\settings.json`。
 
-```bat
-dotnet publish src/PCLDownloadUnlock/PCLDownloadUnlock.csproj -c Release -r win-x64 ^
-  --self-contained true -p:PublishSingleFile=true -o out
+## 🛠️ 从源码构建
+
+```sh
+dotnet restore PCLDownloadUnlock.slnx
+dotnet build PCLDownloadUnlock.slnx -c Debug
+dotnet publish PCLDownloadUnlock/PCLDownloadUnlock.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
 ```
 
-产物：`out/PCLDownloadUnlock.exe`。CI 也会在每次推送时自动构建并在 Release 里附上 exe。
+### 目录结构
 
-## 致谢 / 相关链接
+```text
+PCLDownloadUnlock/
+├─ PCLDownloadUnlock.slnx            解决方案文件
+├─ Directory.Build.props             公共构建属性
+├─ .editorconfig                     代码风格配置
+└─ PCLDownloadUnlock/                主项目
+   ├─ Program.cs / App.axaml(.cs)    应用入口、语言与主题初始化
+   ├─ AppSettings.cs                 本地偏好持久化
+   ├─ Cli.cs / ConsoleBridge.cs      命令行模式与控制台桥接
+   ├─ Assets/Images/                 应用图标
+   ├─ Core/                          Bundle 与 PE/IL 补丁引擎
+   ├─ Localization/Languages/        zh-CN.axaml、en-US.axaml 语言字典
+   ├─ UI/
+   │  ├─ Animation/                  缓动曲线与帧驱动动画服务
+   │  ├─ Controls/                   Buttons / Containers / Inputs 控件族
+   │  ├─ Dialogs/                    窗口内模态对话框
+   │  ├─ Localization/               Loc 扩展与资源字典后端
+   │  ├─ Styles/                     全局样式与控件模板
+   │  ├─ Theming/                    OKLCH 色板与主题协调器
+   │  └─ Utilities/                  Shell 辅助方法
+   ├─ ViewModels/                    Main / Language / About 视图模型
+   └─ Views/                         MainWindow、Shell/TitleBar 与各页面
+```
 
-- PCL-CE：[PCL-Community/PCL-CE](https://github.com/PCL-Community/PCL-CE)
-- 被禁用的功能来源：[PR #3673](https://github.com/PCL-Community/PCL-CE/pull/3673)
-- 实现依赖 [System.Reflection.Metadata](https://learn.microsoft.com/dotnet/api/system.reflection.metadata)（.NET 自带，无第三方包）
+## ⚠️ 注意事项
 
-## 许可证
+- 仅适用于包含 `PCL.RestrictedFeaturePolicy` 区域限制逻辑的 PCL CE 构建，其他启动器会提示「当前文件不适用」。
+- PCL CE 每次更新会覆盖原可执行文件，更新后请重新应用补丁。
+- 修改后的文件哈希与官方发布物不同，部分安全软件可能会误报。
+- 仅供学习研究使用，请自行承担使用风险，请勿用于商业用途。
 
-[MIT](LICENSE)
+## 🔒 许可证
+
+本项目采用 [MITNC-1.1](LICENSE) 许可证。

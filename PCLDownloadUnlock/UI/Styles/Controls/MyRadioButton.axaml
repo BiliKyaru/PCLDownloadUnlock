@@ -1,0 +1,59 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:PCLDownloadUnlock.UI.Controls">
+    <Styles.Resources>
+        <ControlTheme x:Key="{x:Type ui:MyRadioButton}" TargetType="ui:MyRadioButton">
+            <Setter Property="MinHeight" Value="27" />
+            <Setter Property="MaxHeight" Value="27" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid Background="Transparent">
+                        <Border x:Name="PanBackElement"
+                                CornerRadius="13.5"
+                                MinHeight="27"
+                                MaxHeight="27"
+                                Padding="{TemplateBinding Padding}"
+                                Background="Transparent">
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Spacing="6">
+                                <Path x:Name="ShapeIconElement"
+                                      Width="14"
+                                      Height="14"
+                                      Stretch="Uniform"
+                                      Stroke="White"
+                                      StrokeThickness="1.9"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round"
+                                      IsVisible="False"
+                                      VerticalAlignment="Center" />
+                                <TextBlock x:Name="LabTextElement"
+                                           FontSize="13"
+                                           FontWeight="Medium"
+                                           VerticalAlignment="Center"
+                                           Foreground="White"
+                                           Text="{TemplateBinding Text}"
+                                           TextTrimming="None" />
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="FocusRing"
+                                Classes="FocusRing"
+                                CornerRadius="14"
+                                IsHitTestVisible="False" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:focus-visible /template/ Border#FocusRing">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.55" />
+            </Style>
+        </ControlTheme>
+    </Styles.Resources>
+</Styles>

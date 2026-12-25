@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="using:PCLDownloadUnlock.Views.Shell"
+        xmlns:vm="using:PCLDownloadUnlock.ViewModels"
+        x:Class="PCLDownloadUnlock.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="850"
+        Height="500"
+        MinWidth="810"
+        MinHeight="470"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="None"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        ExtendClientAreaToDecorationsHint="False"
+        TransparencyBackgroundFallback="{DynamicResource ColorBrushBackground}"
+        Title="{Binding WindowTitle}"
+        CanResize="True"
+        CanMaximize="False">
+    <Grid x:Name="PanRoot" Background="Transparent">
+        <Border Margin="10"
+                CornerRadius="6"
+                BoxShadow="0 0 10 0 #21000000"
+                Background="{DynamicResource ColorBrushBackground}">
+            <Border x:Name="PanBack"
+                    CornerRadius="6"
+                    ClipToBounds="True"
+                    Background="{DynamicResource ColorBrushBackground}">
+                <Grid x:Name="PanForm"
+                      RowDefinitions="Auto,*"
+                      Background="{DynamicResource ColorBrushWindowBackground}">
+                    <shell:TitleBar x:Name="TitleBar" Grid.Row="0" />
+                    <ContentControl x:Name="PageHost" Grid.Row="1" />
+
+                    <Panel x:Name="PanDialogLayer"
+                           Grid.RowSpan="2"
+                           ZIndex="10"
+                           IsVisible="False"
+                           Opacity="0">
+                        <Border x:Name="BorDialogMask" Background="#55000000" />
+                        <ScrollViewer x:Name="SclDialogHost"
+                                      MinWidth="400"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="Auto"
+                                      BringIntoViewOnFocusChange="False">
+                            <Panel x:Name="PanDialogHost"
+                                   HorizontalAlignment="Stretch"
+                                   VerticalAlignment="Center" />
+                        </ScrollViewer>
+                    </Panel>
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

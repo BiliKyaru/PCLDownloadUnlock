@@ -1,0 +1,60 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:PCLDownloadUnlock.UI.Controls">
+    <Styles.Resources>
+        <ControlTheme x:Key="{x:Type ui:MyButton}" TargetType="ui:MyButton">
+            <Setter Property="Foreground" Value="{DynamicResource ColorBrush1}" />
+            <Setter Property="Background" Value="{DynamicResource ColorBrushHalfWhite}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ColorBrush1}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="15,0" />
+            <Setter Property="Height" Value="35" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid Background="Transparent">
+                        <Border x:Name="PanFore"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="{TemplateBinding Padding}"
+                                RenderTransformOrigin="0.5,0.5">
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Spacing="6">
+                                <Path x:Name="GlyphIcon"
+                                      Width="15"
+                                      Height="15"
+                                      Stretch="Uniform"
+                                      IsVisible="False"
+                                      Stroke="{Binding BorderBrush, ElementName=PanFore}"
+                                      StrokeThickness="1.8"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round"
+                                      VerticalAlignment="Center" />
+                                <TextBlock x:Name="LabText"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           FontWeight="Medium"
+                                           VerticalAlignment="Center"
+                                           TextAlignment="Center"
+                                           Foreground="{Binding BorderBrush, ElementName=PanFore}"
+                                           Text="{TemplateBinding Text}" />
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="FocusRing"
+                                Classes="FocusRing"
+                                IsHitTestVisible="False" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:focus-visible /template/ Border#FocusRing">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </ControlTheme>
+    </Styles.Resources>
+</Styles>

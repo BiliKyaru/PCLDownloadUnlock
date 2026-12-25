@@ -1,0 +1,13 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="Window">
+        <Setter Property="FontFamily" Value="{DynamicResource LaunchFontFamily}" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector=":is(Control)">
+        <Setter Property="ToolTip.ShowDelay" Value="100" />
+    </Style>
+    <Style Selector="ScrollViewer">
+        <Setter Property="IsTabStop" Value="False" />
+    </Style>
+</Styles>

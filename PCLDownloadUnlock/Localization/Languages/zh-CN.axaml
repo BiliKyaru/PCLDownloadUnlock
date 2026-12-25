@@ -1,0 +1,138 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+                    xml:space="preserve">
+    <sys:String x:Key="Main.Title">PCL 下载解锁</sys:String>
+    <sys:String x:Key="Main.Tab.Unlock">解锁</sys:String>
+    <sys:String x:Key="Main.Tab.Language">语言</sys:String>
+    <sys:String x:Key="Main.Tab.About">关于</sys:String>
+    <sys:String x:Key="Main.Menu.Minimize">最小化</sys:String>
+
+    <sys:String x:Key="Common.Action.Close">关闭</sys:String>
+    <sys:String x:Key="Common.Action.Refresh">重新检测</sys:String>
+    <sys:String x:Key="Common.Action.OpenFolder">打开文件夹</sys:String>
+    <sys:String x:Key="Common.Action.Open">打开</sys:String>
+    <sys:String x:Key="Common.Action.Cancel">取消</sys:String>
+    <sys:String x:Key="Common.Action.Clear">清空</sys:String>
+    <sys:String x:Key="Common.Action.Confirm">确定</sys:String>
+    <sys:String x:Key="Common.Action.GotIt">我知道了</sys:String>
+
+    <sys:String x:Key="Main.Target.Title">目标程序</sys:String>
+    <sys:String x:Key="Main.Target.Placeholder">请选择 PCL CE 主程序（PCL2_CE_x64.exe）</sys:String>
+    <sys:String x:Key="Main.Target.Browse">选择文件</sys:String>
+    <sys:String x:Key="Main.Tip.Drag">提示：直接将 PCL2_CE_x64.exe 拖入窗口即可快速选择</sys:String>
+
+    <sys:String x:Key="Main.Status.Title">补丁状态</sys:String>
+    <sys:String x:Key="Main.Status.Version">PCL 版本</sys:String>
+    <sys:String x:Key="Main.Status.Size">文件大小</sys:String>
+    <sys:String x:Key="Main.Status.Backup">原始备份</sys:String>
+    <sys:String x:Key="Main.Status.Hash">SHA-256</sys:String>
+    <sys:String x:Key="Main.Status.PatchPoints">补丁点</sys:String>
+    <sys:String x:Key="Main.Status.Method">方法</sys:String>
+    <sys:String x:Key="Main.Status.Allow">允许下载与安装操作</sys:String>
+    <sys:String x:Key="Main.Status.Unrestricted">区域判定恒为未受限</sys:String>
+    <sys:String x:Key="Main.Status.Patched">已解除限制</sys:String>
+    <sys:String x:Key="Main.Status.PatchedDetail">下载与安装限制已解除，现在可以直接启动 PCL CE 使用。</sys:String>
+    <sys:String x:Key="Main.Status.PatchedRunning">已解除限制 · PCL CE 正在运行</sys:String>
+    <sys:String x:Key="Main.Status.NotPatched">尚未打补丁</sys:String>
+    <sys:String x:Key="Main.Status.NotPatchedDetail">点击下方「应用补丁」即可解除中国大陆地区的下载与安装限制。</sys:String>
+    <sys:String x:Key="Main.Status.Running">PCL CE 正在运行，请先完全退出（包括系统托盘图标）后再操作。</sys:String>
+    <sys:String x:Key="Main.Status.Incompatible">当前文件不适用</sys:String>
+    <sys:String x:Key="Main.Status.IncompatibleDetail">未找到区域限制相关逻辑，可能为其他版本或已被修改。</sys:String>
+    <sys:String x:Key="Main.Status.NotBundle">无效的文件</sys:String>
+    <sys:String x:Key="Main.Status.NotBundleDetail">目标文件不是有效的 .NET 单文件包。</sys:String>
+    <sys:String x:Key="Main.Status.Unknown">未知</sys:String>
+    <sys:String x:Key="Main.Status.Empty">等待选择文件</sys:String>
+    <sys:String x:Key="Main.Status.EmptyDetail">请选择或拖入 PCL2_CE_x64.exe 以开始检测。</sys:String>
+    <sys:String x:Key="Main.Status.BackupExists">已备份</sys:String>
+    <sys:String x:Key="Main.Status.BackupNone">暂无</sys:String>
+    <sys:String x:Key="Main.Status.Applied">已应用</sys:String>
+    <sys:String x:Key="Main.Status.Pending">未应用</sys:String>
+
+    <sys:String x:Key="Main.Apply">应用补丁</sys:String>
+    <sys:String x:Key="Main.Revert">还原备份</sys:String>
+
+    <sys:String x:Key="Main.ApplyConfirm.Title">应用补丁？</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.Message">即将为以下文件应用补丁：</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.Backup">· 原文件将自动备份为同目录下的 *.pclfix.bak，可随时还原。</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.Policy">· 仅等长改写两个方法的 IL 指令，不改变文件大小。</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.ClosePcl">· 操作前请确保 PCL CE 已完全退出（包括托盘图标）。</sys:String>
+    <sys:String x:Key="Main.ApplyConfirm.Continue">确定要继续吗？</sys:String>
+
+    <sys:String x:Key="Main.RevertConfirm.Title">还原备份？</sys:String>
+    <sys:String x:Key="Main.RevertConfirm.Message">即将从以下备份文件还原：</sys:String>
+    <sys:String x:Key="Main.RevertConfirm.Warning">还原后下载与安装限制将会恢复，确定要继续吗？</sys:String>
+
+    <sys:String x:Key="Main.Apply.Done">补丁已生效！</sys:String>
+    <sys:String x:Key="Main.Apply.DoneDetail">现在启动 PCL CE，下载与安装功能应该已经可以正常使用了。</sys:String>
+
+    <sys:String x:Key="Main.Log.Title">运行日志</sys:String>
+    <sys:String x:Key="Main.Log.Ready">已就绪，选择或拖入 PCL CE 主程序即可开始检测。</sys:String>
+    <sys:String x:Key="Main.Log.Exists">补丁已存在，未修改任何文件。</sys:String>
+    <sys:String x:Key="Main.Log.Applied">已完成：下载与安装限制已解除。</sys:String>
+    <sys:String x:Key="Main.Log.Restored">已还原为原始备份文件。</sys:String>
+    <sys:String x:Key="Main.Log.Bundle">单文件包：{0}</sys:String>
+    <sys:String x:Key="Main.Log.PatchPoint">补丁点 {0}  RVA=0x{1}  [{2}]</sys:String>
+    <sys:String x:Key="Main.Log.ScanFailed">检测失败：{0}</sys:String>
+    <sys:String x:Key="Main.Log.ApplyFailed">应用补丁失败：{0}</sys:String>
+    <sys:String x:Key="Main.Log.RevertFailed">还原备份失败：{0}</sys:String>
+    <sys:String x:Key="Main.Log.ChooseTarget">请先选择 PCL CE 主程序（PCL2_CE_x64.exe）。</sys:String>
+    <sys:String x:Key="Main.Log.FileMissing">未找到文件：{0}</sys:String>
+    <sys:String x:Key="Main.Log.DropExe">请拖入 .exe 可执行文件。</sys:String>
+    <sys:String x:Key="Main.Footer">仅供学习研究使用，请自行承担使用风险，请勿用于商业用途。</sys:String>
+
+    <sys:String x:Key="Main.Dialog.Failure">检测失败</sys:String>
+    <sys:String x:Key="Main.Dialog.ApplyFailed">应用补丁失败</sys:String>
+    <sys:String x:Key="Main.Dialog.RevertFailed">还原备份失败</sys:String>
+
+    <sys:String x:Key="Main.Select.Title">选择 PCL CE 主程序</sys:String>
+    <sys:String x:Key="Main.Select.Exe">可执行文件 (*.exe)</sys:String>
+
+    <sys:String x:Key="Main.Exit.Title">退出 PCL 下载解锁？</sys:String>
+    <sys:String x:Key="Main.Exit.Message">当前正在检测或修改文件，现在退出可能会中断操作。</sys:String>
+
+    <sys:String x:Key="Setup.Language.CardTitle">语言</sys:String>
+    <sys:String x:Key="Setup.Language.UiLanguage">界面语言</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.TitlePrefix">让</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.Product">PCL 下载解锁</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.TitleSuffix">使用你的语言。</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.DescriptionLine1">切换界面语言后所有页面将立即更新，无需重启程序，也不会打断正在进行的操作。</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.DescriptionLine2">你的语言偏好会自动保存在本地配置中，下次启动时继续沿用。</sys:String>
+    <sys:String x:Key="Setup.Language.Banner.DescriptionLine3">所有语言资源均内置于程序内，离线即可完整使用。</sys:String>
+
+    <sys:String x:Key="Setup.Theme.Title">主题与配色</sys:String>
+    <sys:String x:Key="Setup.Theme.Appearance.Title">外观模式</sys:String>
+    <sys:String x:Key="Setup.Theme.FollowSystem">跟随系统</sys:String>
+    <sys:String x:Key="Setup.Theme.Light">浅色</sys:String>
+    <sys:String x:Key="Setup.Theme.Dark">深色</sys:String>
+    <sys:String x:Key="Setup.Theme.Theme">主题</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.CatBlue">龙猫蓝</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.SkyBlue">天空蓝</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.CrashBlue">死机蓝</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.Hmcl">HMCL</sys:String>
+    <sys:String x:Key="Setup.Theme.Color.Custom">自定义</sys:String>
+    <sys:String x:Key="Setup.Theme.Custom.Title">自定义配色</sys:String>
+    <sys:String x:Key="Setup.Theme.Custom.InvalidColor">颜色格式无效</sys:String>
+    <sys:String x:Key="Setup.Theme.Palette">主题色阶</sys:String>
+
+    <sys:String x:Key="Setup.About.Title">关于</sys:String>
+    <sys:String x:Key="Setup.About.Tool.Name">PCL 下载解锁</sys:String>
+    <sys:String x:Key="Setup.About.Tool.Info">解除 PCL CE 在中国大陆地区的下载与安装限制</sys:String>
+    <sys:String x:Key="Setup.About.Tool.License">MITNC-1.1 许可 · 独立工具</sys:String>
+    <sys:String x:Key="Setup.About.Tool.Avalonia">Avalonia 12</sys:String>
+    <sys:String x:Key="Setup.About.Tool.Target">.NET 10 · Windows x64</sys:String>
+    <sys:String x:Key="Setup.About.Methods.Title">补丁原理</sys:String>
+    <sys:String x:Key="Setup.About.Methods.Check">Check(string, bool)</sys:String>
+    <sys:String x:Key="Setup.About.Methods.CheckInfo">受区域限制时返回 false 并弹出提示；补丁后恒为 true（允许操作）。</sys:String>
+    <sys:String x:Key="Setup.About.Methods.Restricted">get_IsRestricted()</sys:String>
+    <sys:String x:Key="Setup.About.Methods.RestrictedInfo">受区域限制时返回 true；补丁后恒为 false（未受限）。</sys:String>
+    <sys:String x:Key="Setup.About.Methods.IL">补丁仅等长改写上述两个方法的 IL 指令并将 codeSize 改为 2，不会改变文件大小、元数据或单文件包结构。PCL CE 更新后需重新应用补丁。</sys:String>
+    <sys:String x:Key="Setup.About.Links.Title">项目与参考</sys:String>
+    <sys:String x:Key="Setup.About.Links.Repository">GitHub 仓库</sys:String>
+    <sys:String x:Key="Setup.About.Links.RepositoryInfo">PCLDownloadUnlock 的源码、更新与发行版</sys:String>
+    <sys:String x:Key="Setup.About.Links.Policy">PCL-CE PR #3673</sys:String>
+    <sys:String x:Key="Setup.About.Links.PolicyInfo">查看区域限制逻辑的引入上下文</sys:String>
+    <sys:String x:Key="Setup.About.Links.CE">PCL CE 项目</sys:String>
+    <sys:String x:Key="Setup.About.Links.CEInfo">Plain Craft Launcher 社区版开源仓库</sys:String>
+    <sys:String x:Key="Setup.About.Footer">仅供学习研究使用，请自行承担使用风险，请勿用于商业用途。</sys:String>
+</ResourceDictionary>

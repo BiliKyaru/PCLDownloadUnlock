@@ -1,0 +1,58 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:PCLDownloadUnlock.UI.Controls">
+    <Style Selector="ui|MyCard">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="CardSurface"
+                        Background="{DynamicResource ColorBrushTransparentBackground}"
+                        CornerRadius="5"
+                        BoxShadow="0 0 4 0 #12000000"
+                        ClipToBounds="True">
+                    <Grid RowDefinitions="40,Auto">
+                        <Grid x:Name="CardHeader"
+                              Grid.Row="0"
+                              Background="Transparent"
+                              ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="CardTitle"
+                                       Margin="15,0,0,0"
+                                       FontSize="13"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource ColorBrush1}"
+                                       Text="{TemplateBinding Title}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <Border x:Name="ToggleHost"
+                                    Grid.Column="1"
+                                    Width="30"
+                                    Height="30"
+                                    Margin="0,0,9,0"
+                                    Background="Transparent"
+                                    CornerRadius="4"
+                                    IsVisible="False"
+                                    VerticalAlignment="Center">
+                                <Path x:Name="SwapArrow"
+                                      Data="M0,6 L5,1 L10,6"
+                                      Width="10"
+                                      Height="6"
+                                      Stretch="Uniform"
+                                      Stroke="{DynamicResource ColorBrush1}"
+                                      StrokeThickness="1.75"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+                        <Border x:Name="Body"
+                                Grid.Row="1">
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              HorizontalContentAlignment="Stretch" />
+                        </Border>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+</Styles>

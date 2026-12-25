@@ -1,0 +1,109 @@
+<ui:MyPageRight xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:ui="using:PCLDownloadUnlock.UI.Controls"
+                xmlns:loc="using:PCLDownloadUnlock.UI.Localization"
+                xmlns:vm="using:PCLDownloadUnlock.ViewModels"
+                x:DataType="vm:PageLanguageViewModel"
+                x:Class="PCLDownloadUnlock.Views.Pages.PageLanguage">
+    <ui:MyScrollViewer x:Name="PanBack">
+        <StackPanel Margin="25,10">
+            <ui:MyCard Margin="0,15,0,10" Title="{loc:Loc Setup.Language.CardTitle}">
+                <StackPanel Margin="25,0,25,18">
+                    <Grid ColumnDefinitions="Auto,*,60" RowDefinitions="28">
+                        <TextBlock Grid.Row="0"
+                                   Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,25,0"
+                                   Text="{loc:Loc Setup.Language.UiLanguage}" />
+                        <ComboBox Grid.Row="0"
+                                  Grid.Column="1"
+                                  Grid.ColumnSpan="2"
+                                  Height="28"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Center"
+                                  ItemsSource="{Binding Languages}"
+                                  SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:LanguageOption">
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </Grid>
+
+                    <Border MinHeight="230"
+                            Margin="0,14,0,0"
+                            Padding="25"
+                            CornerRadius="5"
+                            ClipToBounds="True"
+                            Background="{DynamicResource ColorBrush7}">
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.3" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <Grid>
+                            <Canvas Width="205"
+                                    Height="145"
+                                    Opacity="0.62"
+                                    Margin="0,-43,-25,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top"
+                                    IsHitTestVisible="False">
+                                <Path x:Name="BannerGlobe"
+                                      Width="215"
+                                      Height="215"
+                                      Canvas.Left="5"
+                                      Canvas.Top="-56"
+                                      Stroke="{DynamicResource ColorBrush5}"
+                                      StrokeThickness="2.4"
+                                      Stretch="Uniform"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round" />
+                            </Canvas>
+                            <Grid RowDefinitions="Auto,Auto,*">
+                                <StackPanel Grid.Row="0" Margin="0,0,170,0" HorizontalAlignment="Left">
+                                    <TextBlock FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ColorBrush1}"
+                                               TextWrapping="Wrap"
+                                               Text="{loc:Loc Setup.Language.Banner.TitlePrefix}" />
+                                    <TextBlock Margin="0,2,0,2"
+                                               FontSize="38"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ColorBrush1}"
+                                               TextWrapping="Wrap"
+                                               Text="{loc:Loc Setup.Language.Banner.Product}" />
+                                    <TextBlock FontSize="22"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource ColorBrush1}"
+                                               TextWrapping="Wrap"
+                                               Text="{loc:Loc Setup.Language.Banner.TitleSuffix}" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Margin="0,20,0,0">
+                                    <TextBlock FontSize="14"
+                                               LineHeight="23"
+                                               Foreground="{DynamicResource ColorBrush1}"
+                                               TextWrapping="Wrap"
+                                               Text="{loc:Loc Setup.Language.Banner.DescriptionLine1}" />
+                                    <TextBlock Margin="0,5,0,0"
+                                               FontSize="14"
+                                               LineHeight="23"
+                                               Foreground="{DynamicResource ColorBrush1}"
+                                               TextWrapping="Wrap"
+                                               Text="{loc:Loc Setup.Language.Banner.DescriptionLine2}" />
+                                    <TextBlock Margin="0,5,0,0"
+                                               FontSize="14"
+                                               LineHeight="23"
+                                               Foreground="{DynamicResource ColorBrush1}"
+                                               TextWrapping="Wrap"
+                                               Text="{loc:Loc Setup.Language.Banner.DescriptionLine3}" />
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ui:MyCard>
+        </StackPanel>
+    </ui:MyScrollViewer>
+</ui:MyPageRight>
