@@ -77,7 +77,7 @@ jobs:
         run: sha256sum PCLDownloadUnlock.exe > SHA256SUMS
 
       - name: Sign release binary and checksums
-        uses: sigstore/gh-action-sigstore-python@v3
+        uses: sigstore/gh-action-sigstore-python@790bc6befb9d733738f18d8f895854b453640ec9 # v3.5.0
         with:
           inputs: |
             release/PCLDownloadUnlock.exe
